@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Brillar BrandBrief — a thoughtful brand brief builder for designers, freelancers and creative teams.">
+  <title>BrandBrief — Brillar Design</title>
+  <style>
+    :root{--ink:#171717;--muted:#77756f;--paper:#f7f6f2;--card:#fff;--line:#e8e6df;--accent:#b8f36b;--soft:#eef4e5;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:26px 34px 60px}
+    header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 22px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.04em}.mark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:18px}
+    .brand small{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:650;margin-top:1px}.top-note{font-size:12px;color:var(--muted)}
+    .hero{padding:48px 0 34px;display:flex;justify-content:space-between;align-items:end;gap:24px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:750;color:#777}.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;line-height:1.02;margin:12px 0 12px;max-width:660px}.hero p{color:var(--muted);max-width:580px;margin:0}.hero-tag{border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:11px;white-space:nowrap;background:#fff}
+    .layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:22px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.panel-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:15px;margin:0;letter-spacing:-.02em}.step{font-size:11px;color:var(--muted)}
+    form{padding:22px}.section{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}.section:last-of-type{border:0;margin:0;padding:0}.section-title{display:flex;gap:10px;align-items:center;margin-bottom:16px}.num{width:25px;height:25px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:750}.section-title h3{font-size:13px;margin:0}.section-title span{font-size:11px;color:var(--muted);margin-left:auto}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field.full{grid-column:1/-1}label{display:block;font-size:11px;font-weight:700;margin-bottom:7px;color:#444}.hint{font-weight:400;color:#999}.control{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;outline:none;color:var(--ink);transition:border .15s,box-shadow .15s}.control:focus{border-color:#777;box-shadow:0 0 0 3px #1717170b}textarea.control{min-height:82px;resize:vertical}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 12px;font-size:11px;color:#555}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .swatches{display:flex;gap:8px;align-items:center}.swatch{width:30px;height:30px;border-radius:50%;border:1px solid #0002;position:relative}.swatch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.swatch-add{font-size:11px;color:var(--muted)}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid var(--ink);border-radius:30px;padding:11px 16px;background:var(--ink);color:white;font-size:11px;font-weight:700}.btn.secondary{background:white;color:var(--ink);border-color:var(--line)}.btn.lime{background:var(--accent);color:var(--ink);border-color:var(--accent)}.btn:hover{transform:translateY(-1px)}
+    .preview-wrap{position:sticky;top:20px}.preview{padding:24px}.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.preview-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:750}.live{font-size:10px;display:flex;align-items:center;gap:6px;color:#5b8c2b}.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#8cc64d}.preview h2{font-size:34px;letter-spacing:-.06em;line-height:1.02;margin:0 0 8px;overflow-wrap:anywhere}.preview-sub{font-size:12px;color:var(--muted);margin-bottom:24px}.preview-block{padding:16px 0;border-top:1px solid var(--line)}.preview-block h4{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#888;margin:0 0 9px}.preview-block p{font-size:12px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.preview-grid strong{display:block;font-size:12px;margin-bottom:3px}.preview-grid span{font-size:11px;color:var(--muted)}.preview-chips{display:flex;flex-wrap:wrap;gap:6px}.preview-chips span{font-size:10px;background:var(--paper);padding:5px 8px;border-radius:20px}.preview-colors{display:flex;gap:7px}.preview-colors span{width:34px;height:34px;border-radius:9px;border:1px solid #0001}.empty{color:#aaa;font-style:italic}.footer{display:flex;justify-content:space-between;gap:16px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.footer a{color:inherit;text-decoration:none}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.hero{align-items:start;flex-direction:column}.shell{padding:20px 18px 40px}}
+    @media(max-width:520px){.fields,.preview-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top-note{display:none}.hero{padding:36px 0 26px}form,.preview{padding:18px}.panel-head{padding:17px 18px}}
+    @media print{body{background:white}.shell{max-width:none;padding:0}.layout{display:block}.layout>.panel:first-child,header,.hero,.footer,.preview-wrap .panel-head,.actions{display:none!important}.preview-wrap{position:static}.panel{border:0}.preview{padding:0}.preview h2{font-size:30px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand"><div class="mark">b.</div><div>brillar design<small>CREATIVE TOOLS</small></div></div><div class="top-note">A little clarity before the big creative idea.</div></header>
+  <section class="hero"><div><div class="eyebrow">Free tool · Made for creative people</div><h1>Every good brand<br>starts with a brief.</h1><p>Bring your client's ideas, goals and visual preferences into one clear starting point. Fill in the details and build a brief you can actually work from.</p></div><div class="hero-tag">BRILLAR BRAND BRIEF / 01</div></section>
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head"><h2>Build your brand brief</h2><span class="step">YOUR INPUT</span></div>
+      <form id="briefForm">
+        <div class="section"><div class="section-title"><div class="num">01</div><h3>About the business</h3><span>THE FOUNDATION</span></div>
+          <div class="fields">
+            <div class="field"><label for="business">Business / brand name *</label><input class="control" id="business" placeholder="e.g. Sunday Studio" required></div>
+            <div class="field"><label for="industry">Industry</label><input class="control" id="industry" placeholder="e.g. Beauty & personal care"></div>
+            <div class="field full"><label for="offering">What do you offer?</label><textarea class="control" id="offering" placeholder="Describe your products or services in a few sentences."></textarea></div>
+            <div class="field full"><label for="audience">Who are your ideal customers?</label><textarea class="control" id="audience" placeholder="Age group, needs, interests, location or anything useful."></textarea></div>
+          </div>
+        </div>
+        <div class="section"><div class="section-title"><div class="num">02</div><h3>Brand personality</h3><span>THE FEELING</span></div>
+          <label>Choose up to 3 traits</label><div class="chips" data-group="traits">
+            <button type="button" class="chip" aria-pressed="false">Minimal</button><button type="button" class="chip" aria-pressed="false">Premium</button><button type="button" class="chip" aria-pressed="false">Playful</button><button type="button" class="chip" aria-pressed="false">Bold</button><button type="button" class="chip" aria-pressed="false">Elegant</button><button type="button" class="chip" aria-pressed="false">Friendly</button><button type="button" class="chip" aria-pressed="false">Experimental</button><button type="button" class="chip" aria-pressed="false">Heritage-led</button><button type="button" class="chip" aria-pressed="false">Professional</button>
+          </div>
+          <div class="fields" style="margin-top:16px"><div class="field full"><label for="message">What should people feel or remember?</label><input class="control" id="message" placeholder="The one thing your brand should communicate"></div></div>
+        </div>
+        <div class="section"><div class="section-title"><div class="num">03</div><h3>Design requirements</h3><span>THE SCOPE</span></div>
+          <label>What do you need designed?</label><div class="chips" data-group="deliverables">
+            <button type="button" class="chip" aria-pressed="false">Logo identity</button><button type="button" class="chip" aria-pressed="false">Packaging</button><button type="button" class="chip" aria-pressed="false">Website</button><button type="button" class="chip" aria-pressed="false">Social media</button><button type="button" class="chip" aria-pressed="false">Stationery</button><button type="button" class="chip" aria-pressed="false">Brand guidelines</button><button type="button" class="chip" aria-pressed="false">Campaign</button><button type="button" class="chip" aria-pressed="false">Other</button>
+          </div>
+          <div class="fields" style="margin-top:16px"><div class="field"><label for="deadline">Desired timeline</label><input class="control" id="deadline" placeholder="e.g. 3–4 weeks"></div><div class="field"><label for="budget">Approx. budget <span class="hint">(optional)</span></label><input class="control" id="budget" placeholder="e.g. ₹25,000–₹40,000"></div></div>
+        </div>
+        <div class="section"><div class="section-title"><div class="num">04</div><h3>Visual direction</h3><span>THE LOOK</span></div>
+          <div class="fields">
+            <div class="field"><label for="style">Preferred visual style</label><select class="control" id="style"><option value="">Select a direction</option><option>Clean & minimal</option><option>Editorial & refined</option><option>Bold & expressive</option><option>Warm & organic</option><option>Modern & futuristic</option><option>Classic & timeless</option><option>Not sure yet — explore</option></select></div>
+            <div class="field"><label for="references">Reference brands / links</label><input class="control" id="references" placeholder="Names or URLs that inspire you"></div>
+            <div class="field full"><label>Colours you are drawn to <span class="hint">(pick up to 4)</span></label><div class="swatches" id="swatches">
+              <span class="swatch" style="background:#171717"><input type="checkbox" value="#171717" aria-label="Black"></span><span class="swatch" style="background:#f1e8d8"><input type="checkbox" value="#f1e8d8" aria-label="Warm ivory"></span><span class="swatch" style="background:#b8f36b"><input type="checkbox" value="#b8f36b" aria-label="Lime"></span><span class="swatch" style="background:#8ca6a0"><input type="checkbox" value="#8ca6a0" aria-label="Sage"></span><span class="swatch" style="background:#b76e59"><input type="checkbox" value="#b76e59" aria-label="Terracotta"></span><span class="swatch" style="background:#6d76a5"><input type="checkbox" value="#6d76a5" aria-label="Blue"></span><span class="swatch" style="background:#d6a7bd"><input type="checkbox" value="#d6a7bd" aria-label="Rose"></span><span class="swatch" style="background:#e8c84b"><input type="checkbox" value="#e8c84b" aria-label="Yellow"></span><span class="swatch-add">Select up to 4</span>
+            </div></div>
+            <div class="field full"><label for="notes">Anything else we should know?</label><textarea class="control" id="notes" placeholder="Must-haves, things to avoid, competitors, existing assets or open questions."></textarea></div>
+          </div>
+        </div>
+        <div class="actions"><button class="btn lime" type="button" id="download">Download brief ↗</button><button class="btn secondary" type="button" id="copy">Copy as text</button><button class="btn secondary" type="reset" id="reset">Clear form</button></div>
+      </form>
+    </section>
+    <aside class="preview-wrap"><section class="panel">
+      <div class="panel-head"><h2>Live brief preview</h2><span class="live">UPDATING LIVE</span></div>
+      <div class="preview" id="preview">
+        <div class="preview-top"><span class="preview-kicker">Creative brief / 01</span><span class="preview-kicker">BRILLAR DESIGN</span></div>
+        <h2 id="pBusiness">Your brand name</h2><div class="preview-sub" id="pIndustry">Industry / Not specified</div>
+        <div class="preview-block"><h4>Business overview</h4><p id="pOffering" class="empty">Your business description will appear here.</p></div>
+        <div class="preview-block"><h4>Audience</h4><p id="pAudience" class="empty">Who you're creating for.</p></div>
+        <div class="preview-block"><h4>Brand personality</h4><div class="preview-chips" id="pTraits"><span class="empty">No traits selected</span></div></div>
+        <div class="preview-block"><h4>Design scope</h4><div class="preview-chips" id="pDeliverables"><span class="empty">No deliverables selected</span></div></div>
+        <div class="preview-block"><div class="preview-grid"><div><h4>Desired message</h4><strong id="pMessage" class="empty">Not specified</strong></div><div><h4>Timeline / Budget</h4><strong id="pTimeline" class="empty">Not specified</strong><span id="pBudget"></span></div></div></div>
+        <div class="preview-block"><h4>Visual direction</h4><p id="pStyle" class="empty">Not specified</p><p id="pReferences" style="margin-top:7px;color:#777"></p><div class="preview-colors" id="pColors" style="margin-top:12px"></div></div>
+        <div class="preview-block"><h4>Additional notes</h4><p id="pNotes" class="empty">No additional notes.</p></div>
+        <div class="footer"><span>Prepared with Brillar BrandBrief</span><a href="https://brillardesign.com" target="_blank" rel="noreferrer">brillardesign.com ↗</a></div>
+      </div>
+    </section></aside>
+  </main>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fields = ['business','industry','offering','audience','message','deadline','budget','style','references','notes'];
+  const val = id => $(id).value.trim();
+  const selected = group => [...document.querySelectorAll('[data-group="'+group+'"] .chip[aria-pressed="true"]')].map(b=>b.textContent);
+  const colors = () => [...document.querySelectorAll('#swatches input:checked')].map(i=>i.value);
+  const setText = (id, value, fallback) => { const el=$(id); el.textContent=value||fallback; el.classList.toggle('empty',!value); };
+  function update(){
+    setText('pBusiness',val('business'),'Your brand name');setText('pIndustry',val('industry')||'','Industry / Not specified');
+    setText('pOffering',val('offering'),'Your business description will appear here.');setText('pAudience',val('audience'),"Who you're creating for.");
+    setText('pMessage',val('message'),'Not specified');setText('pTimeline',val('deadline'),'Not specified');setText('pBudget',val('budget'),'');
+    setText('pStyle',val('style'),'Not specified');setText('pReferences',val('references'),'');setText('pNotes',val('notes'),'No additional notes.');
+    for(const [group,id] of [['traits','pTraits'],['deliverables','pDeliverables']]){
+      const items=selected(group);$(id).innerHTML=items.length?items.map(x=>'<span>'+escapeHtml(x)+'</span>').join(''):'<span class="empty">'+(group==='traits'?'No traits selected':'No deliverables selected')+'</span>';
+    }
+    $('pColors').innerHTML=colors().map(c=>'<span title="'+c+'" style="background:'+c+'"></span>').join('');
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function buildText(){
+    return ['BRAND BRIEF — '+(val('business')||'Untitled brand'),'Prepared with Brillar BrandBrief','',
+      'BUSINESS OVERVIEW','Brand: '+(val('business')||'—'),'Industry: '+(val('industry')||'—'),'Offering: '+(val('offering')||'—'),'Audience: '+(val('audience')||'—'),'',
+      'BRAND PERSONALITY',selected('traits').join(', ')||'—','Desired message: '+(val('message')||'—'),'',
+      'DESIGN REQUIREMENTS',selected('deliverables').join(', ')||'—','Timeline: '+(val('deadline')||'—'),'Budget: '+(val('budget')||'—'),'',
+      'VISUAL DIRECTION','Style: '+(val('style')||'—'),'References: '+(val('references')||'—'),'Colours: '+(colors().join(', ')||'—'),'',
+      'ADDITIONAL NOTES',val('notes')||'—','','brillardesign.com'].join('\n');
+  }
+  document.querySelectorAll('.control').forEach(el=>el.addEventListener('input',update));
+  document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{
+    const group=btn.parentElement, active=btn.getAttribute('aria-pressed')==='true';
+    if(!active && group.querySelectorAll('[aria-pressed="true"]').length >= (group.dataset.group==='traits'?3:8)) return;
+    btn.setAttribute('aria-pressed',String(!active));update();
+  }));
+  document.querySelectorAll('#swatches input').forEach(input=>input.addEventListener('change',()=>{
+    if(document.querySelectorAll('#swatches input:checked').length>4)input.checked=false;update();
+  }));
+  $('download').addEventListener('click',()=>{if(!val('business')){$('business').focus();$('business').reportValidity();return;}window.print();});
+  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(buildText());$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy as text',1600);}catch(e){const t=document.createElement('textarea');t.value=buildText();document.body.append(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy as text',1600);}});
+  $('briefForm').addEventListener('reset',()=>setTimeout(()=>{document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));document.querySelectorAll('#swatches input').forEach(i=>i.checked=false);update();},0));
+  update();
+})();
+</script>
+</body>
+</html>
